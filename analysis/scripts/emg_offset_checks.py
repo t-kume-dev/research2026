@@ -69,17 +69,21 @@ if len(sys.argv) > 1:
     # 文献の時間と今回の山
     rows = [('クリックの筋電\n（Chopra 2021）', -78, -32, -55, GRAY),
             ('手首を速く動かす前の\n腕の筋（Aoki 1991）', -60, -50, None, GRAY),
+            ('指を持ち上げる伸筋\n（Dennerlein 1998）', -150, -80, None, GRAY),
             ('今回の山\n（12-03、390 回）', q[0], q[2], q[1], ORANGE)]
-    fig, ax = plt.subplots(figsize=(8, 3.6))
+    fig, ax = plt.subplots(figsize=(8, 4.4))
     for i, (lab, lo, hi, mid, col) in enumerate(rows):
         y = len(rows) - 1 - i
         ax.plot([lo, hi], [y, y], color=col, lw=10, solid_capstyle='butt')
         if mid is not None: ax.plot([mid], [y], 'o', color='white', ms=6, mec=col, mew=2)
+        if lab.startswith('指を持ち上げる'):  # 山の始まりは図の範囲（-150 ms）より前で、分からない
+            ax.plot([-215, lo], [y, y], color=col, lw=10, alpha=0.35, solid_capstyle='butt')
+            ax.text(-218, y, '始まりは\nこれより前', ha='right', va='center', fontsize=10, color=GRAY)
         ax.text(-335, y, lab, ha='right', va='center', fontsize=12, color=INK)
     ax.axvline(0, color=GRAY, lw=1.2)
     ax.set_xlim(-330, 10); ax.set_ylim(-0.6, len(rows) - 0.4); ax.set_yticks([])
     ax.set_xlabel('クリック（または動き出し）からの時間 [ms]', fontsize=13)
     for sp in ('top', 'right', 'left'): ax.spines[sp].set_visible(False)
-    ax.tick_params(labelsize=11); fig.subplots_adjust(left=0.27, right=0.97, bottom=0.2, top=0.95)
+    ax.tick_params(labelsize=11); fig.subplots_adjust(left=0.27, right=0.97, bottom=0.16, top=0.96)
     fig.savefig(f'{OUT}/2026-12-17_timeline.png', dpi=200)
     print('図を書き出した:', OUT)
