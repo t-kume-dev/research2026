@@ -54,6 +54,12 @@ def record(source: Source, duration: float, task: str = "", progress: bool = Tru
 
     終了判定は壁時計ではなくサンプル数で行う（全 EMG チャネルが fs*duration に達するまで）。
     on_update(これまでのデータ, 経過秒) は約 0.1 秒ごとに呼ばれる（記録中の表示用）。
+
+    筋電の時刻のずれ（12-03 にクリックの約 0.28 秒前に山が出た）を測るため、meta に次を残す（12-16）。どれも t0 からの秒：
+      start_call_s     source.start() が返るまでにかかった時間
+      first_data_s     最初のデータが届いた時刻。first_data_n はそのときのサンプル数（最初に見るチャネル）
+      done_s           全チャネルが duration 秒ぶんそろった時刻。done_s - duration が、データが遅れて届いた分のめやす
+    記録の開始が Δ 秒遅れていれば、first_data_s - first_data_n/fs と done_s - duration がどちらも約 Δ になるはず。
     """
     names = [c.name for c in source.channels]
     buf: dict[str, list[np.ndarray]] = {n: [] for n in names}
@@ -62,15 +68,19 @@ def record(source: Source, duration: float, task: str = "", progress: bool = Tru
     watch = [c.name for c in source.emg_channels] or names
 
     started = datetime.now().isoformat(timespec="seconds")
+    t_call = time.perf_counter()
     source.start(task)
     t0 = time.perf_counter()
     t0_wall = time.time()
     last_print = -1
     last_update = 0.0
+    first_data_s, first_data_n, done_s = None, 0, None
     try:
         while any(got[n] < target[n] for n in watch):
             for name, x in source.read().items():
                 if name in buf and x.size:
+                    if first_data_s is None and name == watch[0]:
+                        first_data_s, first_data_n = time.perf_counter() - t0, int(x.size)
                     buf[name].append(x)
                     got[name] += x.size
             now = time.perf_counter() - t0
@@ -84,6 +94,7 @@ def record(source: Source, duration: float, task: str = "", progress: bool = Tru
                     print(f"\r  記録中 {sec:>3d} / {duration:.0f} s", end="", flush=True)
             if time.perf_counter() - t0 > duration + 10:
                 raise TimeoutError("データが届きません。センサの電源と接続を確認してください。")
+        done_s = time.perf_counter() - t0
     finally:
         source.stop()
         if progress:
@@ -93,4 +104,6 @@ def record(source: Source, duration: float, task: str = "", progress: bool = Tru
     return Recording(list(source.channels), data, task,
                      {"started": started, "duration_s": duration, "source": type(source).__name__,
                       # マウス（events）と合わせるための開始時刻。最初のサンプルの時刻とみなす（実機の遅れは未確認）
-                      "clock": "time.perf_counter", "t0_perf_counter": t0, "t0_unix": t0_wall})
+                      "clock": "time.perf_counter", "t0_perf_counter": t0, "t0_unix": t0_wall,
+                      "start_call_s": t0 - t_call, "first_data_s": first_data_s, "first_data_n": first_data_n,
+                      "done_s": done_s})
