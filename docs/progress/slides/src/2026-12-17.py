@@ -32,11 +32,11 @@ NOTES = {
 
 3 つ目は、次に研究室へ行ったときにずれを測れるようにする準備です。筋電の記録に、時刻を 3 つ残すようにしました。記録開始の命令にかかった時間、最初のデータが届いた時刻、記録が終わった時刻です。何のためかは、最後の「次やること」で話します。
 """,
-    "lit_chopra": """\n1 本目は、今回の問いに一番近い研究です。Waterloo 大学の Tushar Chopra さんの 2021 年の修士論文で、タイトルは「Ultra-Low latency in Human-machine Interfacing using EMG Onset Detection and Pattern Recognition」です。ゲーミングマウスのクリックを、前腕の筋電から、クリックより先に当てるという研究です。
+    "lit_chopra": """\n1 本目は、今回の問いに一番近い研究です。Waterloo 大学の Tushar Chopra さんの 2021 年の修士論文で、タイトルは「Ultra-Low latency in Human-machine Interfacing using EMG Onset Detection and Pattern Recognition」です。前腕の筋電の波形だけを見て「今クリックしようとしている」とコンピュータに判定させ、その判定が、実際にマウスのボタンが押されるよりどれだけ早くできるかを測った研究です。ボタンが押される前に筋電で分かれば、ゲームの入力の遅れを減らせる、というのが狙いです。
 
 20 人に、前腕に筋電のセンサーを付けてマウスを使ってもらい、左クリックと右クリックを筋電だけで見分けています。学習には、クリックの直前 200 ms の筋電を使っています。つまり、この研究では「クリックの筋電はクリックの前 200 ms の中に入っている」と考えています。
 
-結果は、筋電でクリックを当てられたのが、平均でクリックの約 45 ms 前でした。その場で実際に試したときは、55 ± 23 ms 前（20 回）です。当てる精度（F1）は、左 0.87、右 0.88 でした。
+結果は、筋電で「クリックだ」と見分けられたのが、平均でボタンが押される約 45 ms 前でした。その場で実際に試したときは、55 ± 23 ms 前（20 回）です。当てる精度（F1）は、左 0.87、右 0.88 でした。
 
 ここから言えるのは、クリックを押すための筋電は、クリックの数十 ms 前に出る、ということです。今回の 0.28 秒前（280 ms 前）とは、5 倍ほど違います。
 
@@ -205,13 +205,13 @@ takeaway(s, "今週は、文献で調べたことが中心")
 s = deck.slide(NOTES["lit_chopra"])
 paper_head(s, "Ultra-Low latency in Human-machine Interfacing using EMG Onset Detection and Pattern Recognition",
            "Tushar Chopra（2021）", "修士論文, University of Waterloo",
-           "ゲーミングマウスのクリックを、前腕の筋電でクリックより先に当てる", 4)
+           "前腕の筋電を見て、マウスのボタンが押されるより先に、クリックを見分ける", 4)
 two_cards(s, [P("対象", 22, True, BLUE, after=2), P("20 人", 28, spacing=1.3, after=18),
               P("方法", 22, True, BLUE, after=2),
               P("前腕の筋電で左右のクリックを見分ける。クリック直前 200 ms の筋電で学習", 26, spacing=1.4)],
           [P("結果", 22, True, BLUE, after=10),
            dict(runs=[("約 45 ms 前", 60, True, INK)], after=2),
-           P("筋電でクリックを当てられた時刻（平均）", 22, color=GRAY, after=22),
+           P("筋電でクリックと見分けられた時刻（平均）", 22, color=GRAY, after=22),
            dict(runs=[("55 ± 23 ms 前", 44, True, INK)], after=2),
            P("その場で試したとき（20 回）", 22, color=GRAY)])
 takeaway(s, "クリックを押す筋電は、クリックの数十 ms 前に出る")
