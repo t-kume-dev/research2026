@@ -32,54 +32,77 @@ NOTES = {
 
 3 つ目は、次に研究室へ行ったときにずれを測れるようにする準備です。筋電の記録に、時刻を 3 つ残すようにしました。記録開始の命令にかかった時間、最初のデータが届いた時刻、記録が終わった時刻です。何のためかは、最後の「次やること」で話します。
 """,
-    "lit_chopra": """\n1 本目は、今回の問いに一番近い研究です。Waterloo 大学の Tushar Chopra さんの 2021 年の修士論文で、タイトルは「Ultra-Low latency in Human-machine Interfacing using EMG Onset Detection and Pattern Recognition」です。前腕の筋電の波形だけを見て「今クリックしようとしている」とコンピュータに判定させ、その判定が、実際にマウスのボタンが押されるよりどれだけ早くできるかを測った研究です。ボタンが押される前に筋電で分かれば、ゲームの入力の遅れを減らせる、というのが狙いです。
+    "lit_chopra": """
+1 本目は、Tushar Chopra さんの 2021 年の修士論文（Waterloo 大学）、「Ultra-Low latency in Human-machine Interfacing using EMG Onset Detection and Pattern Recognition」です。今回の問いに一番近い研究です。
 
-20 人に、前腕に筋電のセンサーを付けてマウスを使ってもらい、左クリックと右クリックを筋電だけで見分けています。学習には、クリックの直前 200 ms の筋電を使っています。つまり、この研究では「クリックの筋電はクリックの前 200 ms の中に入っている」と考えています。
+【何をしたか】
+前腕の筋電の波形だけを見て「今クリックしようとしている」とコンピュータに判定させ、その判定が、実際にマウスのボタンが押されるより、どれだけ早くできるかを測っています。ボタンが押される前に筋電で分かれば、ゲームの入力の遅れを減らせる、というのが狙いです。
+20 人に前腕へ筋電のセンサーを付けてマウスを使ってもらい、左クリックと右クリックを見分けています。判定の学習には、クリック直前 200 ms の筋電を使っています。つまり、この研究では「クリックの筋電は、クリックの前 200 ms の中に入っている」と考えています。
 
-結果は、筋電で「クリックだ」と見分けられたのが、平均でボタンが押される約 45 ms 前でした。その場で実際に試したときは、55 ± 23 ms 前（20 回）です。当てる精度（F1）は、左 0.87、右 0.88 でした。
+【結果】
+記録したデータで、学習に使っていない人で試すと（1 人ずつ外して試す、を 20 人ぶん）、筋電で「クリックだ」と見分けられたのは、ボタンが押される平均約 45 ms 前でした。
+リアルタイムで試したときは、平均 55 ms 前、ばらつき（標準偏差）は ± 23 ms でした（20 回）。だいたい 30〜80 ms 前に分かった、ということです。
 
-ここから言えるのは、クリックを押すための筋電は、クリックの数十 ms 前に出る、ということです。今回の 0.28 秒前（280 ms 前）とは、5 倍ほど違います。
-
-【用語】F1 は、見逃しと空振りの両方を考えた当て方のよさで、1 が満点です。
+【今回との関係】
+クリックを押すための筋電は、クリックの数十 ms 前に出る、ということです。今回の 0.28 秒前（280 ms 前）とは、5 倍ほど違います。
 """,
-    "lit_review": """\n2 本目からは、「動く前に、まわりの筋が先に働く」という話です。クリックを押す筋そのものではなく、その周りの筋が準備として先に働くことがあります。もしそうなら、0.28 秒前の山もクリックの準備かもしれません。
+    "lit_review": """
+2 本目からは、「動く前に、まわりの筋が先に働く」という話です。クリックを押す筋そのものではなく、その周りの筋が、準備として先に働くことがあります。もしそうなら、0.28 秒前の山もクリックの準備かもしれない、と考えて調べました。
 
 これは Cavallari、Bolzoni、Bruttini、Esposti の 2016 年のレビュー「The Organization and Control of Intra-Limb Anticipatory Postural Adjustments and Their Role in Movement Performance」です。腕の中で、動く前に姿勢を整える筋の働き（先回りの姿勢の調整）をまとめたものです。元の論文は読めていないので、このレビューで紹介されていた 2 本を紹介します。
 
-左は、Aoki の 1991 年の研究です。手首をすばやく動かすとき、その約 50〜60 ms 前に、腕の筋が先に働いていました。どの筋が働くかは、動かす向きで変わります。
+左は、Aoki の 1991 年の研究です。
+【何をしたか】手首をいろいろな向きにすばやく動かしてもらい、腕の筋の筋電を測りました。
+【結果】手首が動き出す約 50〜60 ms 前に、腕の筋が先に働いていました。どの筋が働くかは、動かす向きで変わります。
 
-右は、Caronni と Cavallari の 2009 年の研究です。手のひらを下にして人差し指を軽くすばやく曲げる前に、手首の伸筋、上腕三頭筋、僧帽筋の上部が先に働き、手首の屈筋、上腕二頭筋、三角筋の前部は逆に弱まっていました。対象は 10 人です。手首の伸筋は、今回山が出た前腕の伸筋側と同じ側で、マウスを持つ手の形とも近いので、今回の山がこれである可能性はあります。ただ、何 ms 前かは、レビューには書いてありませんでした。
+右は、Caronni と Cavallari の 2009 年の研究です。
+【何をしたか】10 人に、手のひらを下にして人差し指を軽くすばやく曲げてもらい、腕と肩の筋の筋電を測りました。
+【結果】指が動く前に、手首の伸筋、上腕三頭筋、僧帽筋の上部が先に働き、手首の屈筋、上腕二頭筋、三角筋の前部は逆に弱まっていました。
+
+【今回との関係】
+手首の伸筋は、今回山が出た前腕の伸筋側と同じ側で、マウスを持つ手の形とも近いので、今回の山がこれである可能性はあります。ただ、時間は数十 ms 前の話で、何 ms 前かはレビューには書いてありませんでした。
 
 【書誌】Aoki F. (1991) Exp Brain Res 83:679–682。Caronni A, Cavallari P. (2009) Exp Brain Res 194:59–66。
 """,
-    "lit_gribble": """\n3 本目は、Gribble、Mullin、Cothros、Mattar の 2003 年の研究「Role of Cocontraction in Arm Movement Accuracy」です。
+    "lit_gribble": """
+3 本目は、Gribble、Mullin、Cothros、Mattar の 2003 年の研究「Role of Cocontraction in Arm Movement Accuracy」です。
 
-大きさがばらばらの的を、腕で指さしてもらう課題です。肩と肘の 7 つの筋の筋電を、表面の電極で測っています。
-
-結果は、的が小さいほど、曲げる筋と伸ばす筋を同時に固める（同時収縮）ようになり、腕の通り道のばらつきが減って、狙いが正確になりました。同時収縮はエネルギーを使うけれど、正確さのために使っている、という解釈です。練習するうちに、同時収縮は減っていきました。
-
+【何をしたか】
 左の図は、課題のイメージです（論文の図ではなく、こちらで描いたものです）。机の上で、肩と肘を使って腕を動かし、出てきた的を指します。マウスは使っていません。的の大きさは毎回ランダムで、動く速さは毎回伝えてそろえています。
+このとき、肩と肘の 7 つの筋の筋電を、表面の電極で測りました。見ているのは、曲げる筋と伸ばす筋を同時にどれだけ使っているか（同時収縮）です。
 
 【用語】同時収縮：関節には反対向きに引っぱる筋がペアで付いています（肘なら曲げる二頭筋と伸ばす三頭筋）。両方に同時に力を入れると、引っぱり合って関節がガチッと固まり、ぶれにくくなります。そのかわり疲れやすく、エネルギーを余分に使います。
 
+【結果】
+的が小さいほど、同時収縮が強くなり、腕の通り道のばらつきが減って、狙いが正確になりました。エネルギーを余分に使ってでも、正確さのために関節を固めている、という解釈です。練習するうちに、同時収縮は減っていきました。
+
+【今回との関係】
 エイムで小さい的を狙うときにも、クリックの前に手首を固めているかもしれない、と考えて調べました。ただ、今回の山はそういう形ではありませんでした。前腕の伸筋側の山は幅が約 45 ms しかなく、そのあとすぐ、ふだんの大きさ近く（1.1 倍）まで戻っています。屈筋側もほとんど上がっていません（1.12 倍）。固めているなら、伸ばす筋と曲げる筋の両方が、クリックまで高いまま続くはずです。なので、この研究の「固める」は、今回の山の説明としては合いません。
 
 【補足】クリック前後の筋電の平均（プレイ中のふだんを 1）：伸筋側は 0.6〜0.4 秒前 1.00、山 2.24（−280 ms、幅 −304〜−260 ms）、0.2〜0.1 秒前 1.10、直前 0.1 秒 1.13、後 0.1 秒 1.08。屈筋側は山 1.12（−238 ms）、ほかは 0.96〜0.99。
 """,
-    "lit_forman": """\n4 本目は、Forman、Forman、Avila-Mireles、Zenzeri、Holmes の 2020 年の研究「Investigating the Muscular and Kinematic Responses to Sudden Wrist Perturbations During a Dynamic Tracking Task」です。
+    "lit_forman": """
+4 本目は、Forman、Forman、Avila-Mireles、Zenzeri、Holmes の 2020 年の研究「Investigating the Muscular and Kinematic Responses to Sudden Wrist Perturbations During a Dynamic Tracking Task」です。
 
-12 人に、ロボットで手首を ±40° 動かす追従課題をしてもらい、その途中で手首を急に押します。押すタイミングを知らせる条件と、知らせない条件があります。上肢の 8 つの筋の筋電を測っています。
+【何をしたか】
+12 人に、ロボットの装置を使って手首を ±40° 動かす追従課題をしてもらい、その途中でロボットが手首を急に押します。押すタイミングを前もって知らせる条件と、知らせない条件があります。上肢の 8 つの筋の筋電を測りました。
 
-結果は、押されると分かっているとき、その直前から筋が強く働いて、手首のぶれが 30 % 減りました。見ていたのは、押される 0.2〜0.1 秒前などの区間です。また、どの条件でも伸筋側の働きが大きく、伸筋は手首を安定させる役割だと考えられています。
+【結果】
+押されると分かっているとき、その直前から筋が強く働いて、手首のぶれが 30 % 減りました。見ていたのは、押される 0.2〜0.1 秒前などの区間です。また、どの条件でも伸筋側の働きが大きく、伸筋は手首を安定させる役割だと考えられています。
 
+【今回との関係】
 今回のエイムでも、クリックの前に手首を安定させるために伸筋が働いている可能性はあります。ただ、時間は 0.2 秒前からで、0.28 秒前より後です。
 """,
-    "lit_dennerlein": """\n5 本目は、Dennerlein、Mote Jr、Rempel の 1998 年の研究「Control strategies for finger movement during touch-typing: the role of the extrinsic muscles during a keystroke」です。
+    "lit_dennerlein": """
+5 本目は、Dennerlein、Mote Jr、Rempel の 1998 年の研究「Control strategies for finger movement during touch-typing: the role of the extrinsic muscles during a keystroke」です。
 
-熟練した 10 人がタイピングするときの、人差し指を動かす前腕の筋を、針の電極で測っています。指先の動きと力も測っています。
+【何をしたか】
+熟練した 10 人にタイピングしてもらい、人差し指を動かす前腕の筋の筋電を、針の電極で測りました。指先の動きと、キーにかかる力も測っています。
 
-結果は、1 回キーを押すと、筋電の山が 3 つ出ました。まず伸筋で指を持ち上げ、次に屈筋で押し下げ、最後にまた伸筋で指をキーから離します。
+【結果】
+1 回キーを押すと、筋電の山が 3 つ出ました。まず伸筋で指を持ち上げ、次に屈筋で押し下げ、最後にまた伸筋で指をキーから離します。
 
+【今回との関係】
 マウスのクリックでも、押す前に指を少し持ち上げているなら、伸筋側に先に山が出るはずです。今回、山が出たのは伸筋側で、屈筋側の小さな山はそれより少し後でした。順番は合っています。ただ、何 ms 前かは、読んだ範囲には書いてありませんでした。
 """,
     "early": """\nここからが、わかったことです。
@@ -211,11 +234,11 @@ takeaway(s, "今週は、文献で調べたことが中心")
 s = deck.slide(NOTES["lit_chopra"])
 paper_head(s, "Ultra-Low latency in Human-machine Interfacing using EMG Onset Detection and Pattern Recognition",
            "Tushar Chopra（2021）", "修士論文, University of Waterloo",
-           "前腕の筋電を見て、マウスのボタンが押されるより先に、クリックを見分ける", 4)
-two_cards(s, [P("対象", 22, True, BLUE, after=2), P("20 人", 28, spacing=1.3, after=18),
+           "前腕の筋電で、マウスのボタンが押される前にクリックを見分けられるか", 4)
+two_cards(s, [P("① 何をしたか", 26, True, after=12), P("対象", 22, True, BLUE, after=2), P("20 人", 28, spacing=1.3, after=18),
               P("方法", 22, True, BLUE, after=2),
               P("前腕の筋電で左右のクリックを見分ける。クリック直前 200 ms の筋電で学習", 26, spacing=1.4)],
-          [P("結果", 22, True, BLUE, after=10),
+          [P("② 結果", 26, True, after=10),
            dict(runs=[("約 45 ms 前", 60, True, INK)], after=2),
            P("筋電でクリックと見分けられた時刻（平均）", 22, color=GRAY, after=22),
            dict(runs=[("55 ± 23 ms 前", 44, True, INK)], after=2),
@@ -227,16 +250,17 @@ s = deck.slide(NOTES["lit_review"])
 paper_head(s, "The Organization and Control of Intra-Limb Anticipatory Postural Adjustments and Their Role in Movement Performance",
            "P. Cavallari, F. Bolzoni, C. Bruttini, R. Esposti（2016）",
            "Frontiers in Human Neuroscience 10:525（レビュー）",
-           "動く前に、腕のまわりの筋が先に働く（このレビューで紹介されていた 2 本）", 5)
+           "動く前に、腕のまわりの筋が先に働く現象のレビュー（紹介されていた 2 本）", 5)
 for k, (ref, what, res) in enumerate([
         ("Aoki F.（1991）Activity patterns of upper arm muscles in relation to direction of rapid wrist movement in man. Exp Brain Res 83:679–682",
-         "手首をすばやく動かす前", "動き出しの約 50〜60 ms 前に、腕の筋が先に働く。どの筋かは動かす向きで変わる"),
+         "手首をいろいろな向きにすばやく動かし、腕の筋の筋電を測る", "動き出しの約 50〜60 ms 前に、腕の筋が先に働く。どの筋かは動かす向きで変わる"),
         ("Caronni A., Cavallari P.（2009）Anticipatory postural adjustments stabilise the whole upper-limb prior to a gentle index-finger tap. Exp Brain Res 194:59–66",
-         "人差し指を軽くすばやく曲げる前（10 人）", "手首の伸筋（今回、山が出た側）・上腕三頭筋・僧帽筋が先に働く")]):
+         "10 人。手のひらを下にして人差し指を軽くすばやく曲げ、腕と肩の筋電を測る", "指が動く前に、手首の伸筋（今回、山が出た側）・上腕三頭筋・僧帽筋が先に働く")]):
     x = 116 + k * 846
     box(s, x, 370, 830, 430, fill=PALE_BLUE if k else PALE_GRAY, line=BLUE if k else None, line_w=3, radius=14,
-        pad=(26, 30, 26, 30), paras=[P(ref, 18, color=GRAY, spacing=1.3, after=16), P(what, 30, True, spacing=1.3, after=12),
-                                     P(res, 26, True, spacing=1.4)])
+        pad=(26, 30, 26, 30), paras=[P(ref, 18, color=GRAY, spacing=1.3, after=14),
+                                     P("① 何をしたか", 22, True, BLUE, after=2), P(what, 28, True, spacing=1.3, after=14),
+                                     P("② 結果", 22, True, BLUE, after=2), P(res, 26, True, spacing=1.4)])
 takeaway(s, "指や手首を動かす数十 ms 前に、まわりの筋が準備として働く")
 
 # 6 文献：Gribble ほか 2003
@@ -244,10 +268,11 @@ s = deck.slide(NOTES["lit_gribble"])
 paper_head(s, "Role of Cocontraction in Arm Movement Accuracy",
            "Paul L. Gribble, Lucy I. Mullin, Nicholas Cothros, Andrew Mattar（2003）",
            "Journal of Neurophysiology 89:2396–2405",
-           "小さな的を狙うほど、筋を固めて正確にする", 6)
-s.shapes.add_picture(str(REPO / "docs/progress/img/2026-12-17_gribble_task.png"), px(116), px(350), px(680), px(459))
-box(s, 840, 360, 952, 440, fill=PALE_BLUE, line=BLUE, line_w=3, radius=14, pad=(28, 32, 28, 32), paras=[
-    P("結果", 22, True, BLUE, after=10),
+           "的の大きさを変えると、腕の筋の使い方がどう変わるか", 6)
+textbox(s, 116, 360, 680, 40, [P("① 何をしたか", 26, True)])
+s.shapes.add_picture(str(REPO / "docs/progress/img/2026-12-17_gribble_task.png"), px(116), px(405), px(588), px(397))
+box(s, 760, 360, 1032, 440, fill=PALE_BLUE, line=BLUE, line_w=3, radius=14, pad=(28, 32, 28, 32), paras=[
+    P("② 結果", 26, True, after=10),
     P("的が小さいほど、曲げる筋と伸ばす筋の両方に力を入れて、関節を固める（同時収縮）", 28, True, spacing=1.35, after=14),
     P("腕の通り道のばらつきが減り、狙いが正確になった", 26, spacing=1.4, after=10),
     P("練習するうちに、固め方は弱くなった", 24, color=GRAY, spacing=1.4)])
@@ -258,10 +283,10 @@ s = deck.slide(NOTES["lit_forman"])
 paper_head(s, "Investigating the Muscular and Kinematic Responses to Sudden Wrist Perturbations During a Dynamic Tracking Task",
            "Garrick N. Forman, Davis A. Forman, Edwin J. Avila-Mireles, Jacopo Zenzeri, Michael W. R. Holmes（2020）",
            "Scientific Reports 10:4161",
-           "手首を押されると分かっていると、その前から筋が働く", 7)
-two_cards(s, [P("対象・課題", 22, True, BLUE, after=2), P("12 人。ロボットで手首を ±40° 動かす追従課題の途中で、手首を急に押す", 26, spacing=1.4, after=16),
+           "手首を急に押されるとき、前もって知っていると筋の働きがどう変わるか", 7)
+two_cards(s, [P("① 何をしたか", 26, True, after=12), P("対象・課題", 22, True, BLUE, after=2), P("12 人。ロボットで手首を ±40° 動かす追従課題の途中で、手首を急に押す", 26, spacing=1.4, after=16),
               P("測ったもの", 22, True, BLUE, after=2), P("上肢の 8 筋の表面筋電。押すタイミングを知らせる／知らせない", 26, spacing=1.4)],
-          [P("結果", 22, True, BLUE, after=10),
+          [P("② 結果", 26, True, after=10),
            P("分かっていると、直前（0.2〜0.1 秒前など）から筋が強く働く", 30, True, spacing=1.35, after=14),
            P("手首のぶれが 30 % 減った", 28, True, spacing=1.4, after=10),
            P("どの条件でも伸筋側の働きが大きい（手首を安定させる役）", 24, color=GRAY, spacing=1.4)])
@@ -272,12 +297,12 @@ s = deck.slide(NOTES["lit_dennerlein"])
 paper_head(s, "Control strategies for finger movement during touch-typing: the role of the extrinsic muscles during a keystroke",
            "J. T. Dennerlein, C. D. Mote Jr., D. M. Rempel（1998）",
            "Experimental Brain Research 121:1–6",
-           "タイピングでは、指を持ち上げてから押す", 8)
+           "タイピングで 1 回キーを押すとき、指の筋がどの順に働くか", 8)
 box(s, 116, 370, 820, 430, fill=PALE_GRAY, radius=14, pad=(28, 32, 28, 32), paras=[
-    P("対象", 22, True, BLUE, after=2), P("熟練した 10 人のタイピング", 28, spacing=1.35, after=18),
+    P("① 何をしたか", 26, True, after=12), P("対象", 22, True, BLUE, after=2), P("熟練した 10 人のタイピング", 28, spacing=1.35, after=18),
     P("測ったもの", 22, True, BLUE, after=2), P("人差し指を動かす前腕の筋（針の電極）、指先の動きと力", 26, spacing=1.4)])
 box(s, 980, 370, 812, 430, fill=PALE_BLUE, line=BLUE, line_w=3, radius=14, pad=(28, 32, 28, 32), paras=[
-    P("結果：1 回のキーで、筋電の山が 3 つ", 26, True, BLUE)])
+    P("② 結果：1 回のキーで、筋電の山が 3 つ", 26, True)])
 for k, (lab, sub) in enumerate([("① 伸筋", "指を持ち上げる"), ("② 屈筋", "押し下げる"), ("③ 伸筋", "指を離す")]):
     x = 1012 + k * 258
     box(s, x, 470, 232, 150, fill="FFFFFF", line=BLUE if k == 0 else RULE, line_w=3 if k == 0 else 2, radius=10,
