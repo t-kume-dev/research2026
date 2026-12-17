@@ -50,3 +50,6 @@ venv/
 
 # --- トラッカーのページの画像（毎週の報告に貼る用。作り直せる） ---
 docs/tracker/png/
+
+# 修論の確認用 PDF（docs/thesis/preview.py で作る）
+docs/thesis/preview.pdf
