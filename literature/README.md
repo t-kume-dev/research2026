@@ -35,6 +35,7 @@ literature/notes/McGregor_2022_emg-similarity-feedback.md
 | [Dennerlein J. T., Mote C. D. Jr., Rempel D. M. Control strategies for finger movement during touch-typing: the role of the extrinsic muscles during a keystroke (Exp Brain Res 121:1–6, 1998)](https://doi.org/10.1007/s002210050430) | キーを押すとき、伸筋で持ち上げる → 屈筋で押す → 伸筋で離す の 3 つの山。持ち上げる山は押す 0.15 秒以上前から | 12-03 の伸筋側の山の有力な候補（クリック前に指を持ち上げる動き） | 2026-12-16 |
 | [Kari T., Karhulahti V.-M. Do E-Athletes Move?: A Study on Training and Physical Exercise in Elite E-Sports (Int J Gaming Comput-Mediat Simul 8(4):53–66, 2016)](https://doi.org/10.4018/IJGCMS.2016100104) | エリートの e スポーツ選手 115 人の調査。練習は 1 日平均約 5.28 時間（うち運動約 1.08 時間） | 修論 1.1.2：練習時間が長いことの根拠 | 2026-12-17（要旨のみ） |
 | [Tønnessen E., Sylta Ø., Haugen T. A., Hem E., Svendsen I. S., Seiler S. The Road to Gold: Training and Peaking Characteristics in the Year Prior to a Gold Medal Endurance Performance (PLOS ONE 9(7):e101796, 2014)](https://doi.org/10.1371/journal.pone.0101796) | 五輪・世界選手権の金メダリスト（クロスカントリースキー・バイアスロン 11 人）の練習は年間約 800 時間 | 修論 1.1.2：ほかのスポーツの練習時間との比較 | 2026-12-17（要旨のみ） |
+| [Lambrechts S. Pro gamers in South Korea train for 15 hours a day – here's what's involved (TechRadar, 2019)](https://www.techradar.com/news/pro-gamers-in-south-korea-train-for-15-hours-a-day-heres-whats-involved) | 記事。韓国の Gen.G の GM（Jihun Lee）が、シーズン中 1 日 12〜15 時間、オフでも 8 時間以上と話している | 修論 1.1.2：練習時間が長いことの報道の数字（論文ではない） | 2026-12-17 |
 
 ## これから網羅する範囲
 

@@ -31,6 +31,7 @@ def inline(s: str, cites: dict) -> str:
     s = re.sub(r"\\cite\{([^}]*)\}", lambda m: "[" + ",".join(str(cites.get(k.strip(), "?")) for k in m.group(1).split(",")) + "]", s)
     s = re.sub(r"\\kakunin\{([^}]*)\}", r'<span class="todo">【\1】</span>', s)
     s = re.sub(r"\\textbf\{([^}]*)\}", r"<b>\1</b>", s)
+    s = re.sub(r"\\url\{([^}]*)\}", r"\1", s)
     s = re.sub(r"\\textit\{([^}]*)\}", r"<i>\1</i>", s)
     s = s.replace("{\\o}", "ø").replace("{\\O}", "Ø")
     s = s.replace("--", "–").replace("\\\\", "<br>").replace("\\&", "&amp;")
