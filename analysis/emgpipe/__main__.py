@@ -15,7 +15,7 @@
   play        筋電とマウスを同時に記録し、KovaaK's の結果も取り込む（M2-2）。--obs で画面録画も
   kovaaks     記録の間に遊んだ KovaaK's の結果の CSV を kovaaks/ に取り込み、クリックと突き合わせる
               （events のあとにも自動で走る）
-  visit       1 回の来室（M2-3）：lab の手順 → KovaaK's 5 回（筋電・マウス・画面録画・結果）
+  visit       1 回の来室（M2-3）：lab の手順 → KovaaK's 5 回（筋電・マウス・画面録画・結果）→ 今日の調子（1〜10）
   pair        センサを 1 本ずつ、決めた番号（シールの番号）でペアリングし直す
 
 --source sim を付けると疑似信号で動く（既定は delsys = 実機）。
@@ -242,7 +242,38 @@ def cmd_visit(args):
                    numbered=True)
     finally:
         src.close()
+    ask_rating(out_dir)
     print(f"\n保存先: {out_dir}")
+
+
+def parse_rating(text: str) -> int | None:
+    """「今日の調子」の答えを 1〜10 の整数にする。空なら None（答えない）。範囲外や数字でなければ ValueError。"""
+    text = text.strip().translate(str.maketrans("０１２３４５６７８９", "0123456789"))
+    if not text:
+        return None
+    n = int(text)
+    if not 1 <= n <= 10:
+        raise ValueError(n)
+    return n
+
+
+def ask_rating(out_dir: Path) -> None:
+    """KovaaK's を全部やり終えたあとに、その日の調子を 1 回だけ聞き、subjective.json に残す（調子の主観。12-17 に決めた）。"""
+    import json
+    from datetime import datetime
+    while True:
+        try:
+            n = parse_rating(input("\n今日の調子は？ 1（最悪）〜10（最高）で入力して Enter（空のまま Enter で飛ばす） > "))
+            break
+        except ValueError:
+            print("  1〜10 の数字で入れてください")
+    if n is None:
+        print("  調子の入力は飛ばした")
+        return
+    (out_dir / "subjective.json").write_text(json.dumps(
+        {"rating": n, "scale": "1-10", "asked": "after all runs",
+         "time_local": datetime.now().isoformat(timespec="seconds")}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"  調子 {n} を保存した（subjective.json）")
 
 
 def cmd_events_plot(args):

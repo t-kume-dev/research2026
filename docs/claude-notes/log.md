@@ -38,6 +38,15 @@
   ―直近の自分を基準とした表面筋電 6 か所の日間比較―」にした
 - **修論の下書きは PDF でも見られるようにする**（本人：TeX を見るのが面倒）。この PC には LaTeX がないので、`python docs/thesis/preview.py` で
   TeX を簡易 HTML にして Edge で PDF に印刷する（docs/thesis/preview.pdf、Git の管理外）。本番の体裁は Overleaf で確かめる
+- **主観の調子（1〜10）は、その日の KovaaK's を全部終えたあとに 1 回だけ聞く**（本人）。M2-3「1 回の来室の流れ」に足し、
+  `visit` の最後に入力を実装した（`analysis/emgpipe/__main__.py` の `ask_rating`、結果は subjective.json。テスト `tests/test_rating.py`）
+- 修論 1 章の直し（本人の指摘）
+  - 1.1.2 に、練習時間が長い（量に頼る）ことを背景として足した。練習時間の統計は未確認なので赤字の【】
+  - 1.1.3 は言いたいことが見えなかった。「筋電で、成績以外の面から調子を捉えられる可能性」に絞り、関係する文献（Forman 2025 の疲労、
+    Jeong 2024 の周波数と成功率、Aoyama 2020 のばらつき）だけにした。自己基準と「日ごとの違いを調べた研究はない」は 1.2 に移した
+- 修論 2 章に、重要な論文のシステムの図の予定場所を 6 つ取った（Park・Prajapati・Jeong・Forman 2025・Barradas・Kuikkaniemi）。
+  main.tex の `\figplaceholder` で、画像ファイルなしでもエラーにならない枠。差し替えは中の \fbox を \includegraphics に変える
+- 参考文献を、本文で初めて引用した順に並べ替えた（`python docs/thesis/preview.py --sort-refs`）
 
 ## 2026-12-16（研究室・ノート PC）
 

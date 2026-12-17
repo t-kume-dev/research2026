@@ -11,6 +11,17 @@
 % 後で埋める・確かめるところ（赤字で出る）
 \newcommand{\kakunin}[1]{\textcolor{red}{【#1】}}
 
+% 画像の予定場所（画像ファイルなしでもエラーにならない枠）。差し替えるときは中の \fbox を
+% \includegraphics[width=0.7\linewidth]{figures/ファイル名} に変える
+% 使い方：\figplaceholder{キャプション}{ラベル}
+\newcommand{\figplaceholder}[2]{%
+  \begin{figure}[tbp]
+    \centering
+    \fbox{\parbox[c][5cm][c]{0.7\linewidth}{\centering\textcolor{gray}{画像の予定場所（後で差し替え）}}}
+    \caption{#1}
+    \label{#2}
+  \end{figure}}
+
 \title{FPS のエイム練習における調子の悪い日の上肢筋活動\\{\large ―直近の自分を基準とした表面筋電 6 か所の日間比較―}\\{\normalsize （仮題）}}
 \author{\kakunin{氏名}}
 \date{}
