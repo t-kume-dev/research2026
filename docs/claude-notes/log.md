@@ -23,6 +23,9 @@
 - 1・2 章の下書きを `docs/thesis/` に書いた（main.tex は LuaLaTeX。chapters/ と refs.tex）。文献は PDF・出版社ページで著者を確かめた 16 本だけ。
   書誌を確かめられなかったもの（KovaaK's の信頼性、Comput Human Behav 2025、ACM 2023、Heald 2018）は赤字の【】で残した。HCI 系の調査はまだ
   - 文献表の「EMG space similarity feedback」は McGregor 2022 ではなく Barradas, Cho, Koike（2023）だった。表を直した
+- **修論の雛形はない。今の main.tex のままでよい**（本人）
+- **仮題を「FPS のエイムにおける調子の変動と筋活動の計測」にした**（本人：調子の安定の話だったはず）。`docs/open-questions.md` の
+  「上達を支援する」ではなく「実力を出し切れるようにする」、自己基準（熟練者でなく調子の良い自分と比べる）に合わせ、1 章の目的もその形に直した
 
 ## 2026-12-16（研究室・ノート PC）
 
