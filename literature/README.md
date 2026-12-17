@@ -7,6 +7,7 @@
 - **PDFは `literature/pdf/` に置く。Gitの管理対象外**（[理由](pdf/README.md)）
 - 読書メモは `literature/notes/<著者姓>_<年>_<キーワード>.md` に書き、コミットする
 - 下の文献表に1行追加する。`読了` 列を埋めていけば進捗がわかる
+- 研究室の先輩の修論（2024 年度、書き方の見本）は `literature/pdf/lab-theses/` に置いた（Git 管理外）
 
 PDFのファイル名はメモと揃える。
 
@@ -19,9 +20,9 @@ literature/notes/McGregor_2022_emg-similarity-feedback.md
 
 | 文献 | 内容 | 本研究との関係 | 読了 |
 | --- | --- | --- | --- |
-| [EMG space similarity feedback promotes learning of expert-like muscle activation patterns (Front Hum Neurosci, 2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9897456/) | 熟練者のEMGパターンとの類似度をフィードバックすると複雑な運動スキルの学習が促進される | **最重要**。手法の有効性の根拠であり、差別化すべき直接の先行研究 | |
+| [Barradas V. R., Cho W., Koike Y. EMG space similarity feedback promotes learning of expert-like muscle activation patterns in a complex motor skill (Front Hum Neurosci 16:805867, 2023)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9897456/) | 熟練者のEMGパターンとの類似度をフィードバックすると複雑な運動スキルの学習が促進される | **最重要**。手法の有効性の根拠であり、差別化すべき直接の先行研究 | |
 | [Increasing muscle co-contraction speeds up internal model acquisition (Sci Rep, 2018)](https://www.nature.com/articles/s41598-018-34737-5) | 学習初期の同時収縮と内部モデル獲得の関係 | 脱力を「熟達の結果」と位置づける理論的根拠 | |
-| [Temporal and quantitative variability in muscle electrical activity decreases as dexterous hand motor skills are learned (PLOS ONE, 2020)](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0236254) | 巧緻運動の学習に伴いEMGの変動性が減少する | 差分指標に変動性を含める根拠 | |
+| [Aoyama T., Kohno Y. Temporal and quantitative variability in muscle electrical activity decreases as dexterous hand motor skills are learned (PLOS ONE 15(7):e0236254, 2020)](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0236254) | 巧緻運動の学習に伴いEMGの変動性が減少する | 差分指標に変動性を含める根拠 | |
 | [Expertise-Related Differences in Wrist Muscle Co-contraction in Drummers](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8343458/) | 熟達度と手首の同時収縮の関係 | 手首中心の微細動作という点でエイムに近い | |
 | [Biofeedback training can enhance esports players' shooting performance (Comput Human Behav, 2025)](https://www.sciencedirect.com/science/article/pii/S0747563225002833) | 脳活動・視線のバイオフィードバック訓練で射撃時間が30〜47ms短縮 | eスポーツへの生体信号応用の先例。シャム統制群の設計を参照 | |
 | [Method of Electrical Muscle Stimulation for Training FPS Game Players in the Timing of Shots (ACM, 2023)](https://dl.acm.org/doi/10.1145/3611067) | EMSによる射撃タイミングの訓練 | 身体を介したFPS支援の系譜。本研究は刺激ではなく可視化 | |

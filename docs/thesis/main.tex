@@ -1,0 +1,26 @@
+% 修士論文 下書き（Overleaf 用）
+% コンパイラ：LuaLaTeX（Overleaf の Menu → Compiler で LuaLaTeX を選ぶ）
+% 研究室の雛形があれば、そちらに chapters/ と refs.tex を入れればよい
+\documentclass[a4paper,11pt]{ltjsreport}
+\usepackage{luatexja}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+% 後で埋める・確かめるところ（赤字で出る）
+\newcommand{\kakunin}[1]{\textcolor{red}{【#1】}}
+
+\title{エイム中の身体の使い方の計測\\{\large （仮題）}}
+\author{\kakunin{氏名}}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\input{chapters/ch1_intro}
+\input{chapters/ch2_related}
+
+\input{refs}
+\end{document}
