@@ -48,6 +48,10 @@
   main.tex の `\figplaceholder` で、画像ファイルなしでもエラーにならない枠。差し替えは中の \fbox を \includegraphics に変える
 - 参考文献を、本文で初めて引用した順に並べ替えた（`python docs/thesis/preview.py --sort-refs`）
 
+### 未決
+
+- 修論 2 章の図は、論文の PDF から切り出して入れる（本人）。ただし今はまだやらない。Barradas 2023 は PDF がないので、そのときに取る
+
 ## 2026-12-16（研究室・ノート PC）
 
 ### 決まったこと（理由）
