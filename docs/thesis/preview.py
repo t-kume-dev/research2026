@@ -32,6 +32,7 @@ def inline(s: str, cites: dict) -> str:
     s = re.sub(r"\\kakunin\{([^}]*)\}", r'<span class="todo">【\1】</span>', s)
     s = re.sub(r"\\textbf\{([^}]*)\}", r"<b>\1</b>", s)
     s = re.sub(r"\\textit\{([^}]*)\}", r"<i>\1</i>", s)
+    s = s.replace("{\\o}", "ø").replace("{\\O}", "Ø")
     s = s.replace("--", "–").replace("\\\\", "<br>").replace("\\&", "&amp;")
     return s
 
