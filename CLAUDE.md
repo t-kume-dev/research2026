@@ -98,8 +98,11 @@ python docs/progress/slides/src/<日付>.py
 ```
 
 Windows では PDF も `docs/progress/slides/pdf/` に書き出され（Git の管理外）、そのフルパスが
-クリップボードに入る。研究室の OneNote（Web 版）には「挿入 → 印刷イメージ」でファイル名の欄に
-貼り付けて入れる。
+クリップボードに入る。
+
+提出先は Google Classroom（2026-12 から。前の OneNote は使わなくなった）。出すのは PDF。
+Claude in Chrome で課題に PDF を添付して提出してよい。提出後も直せるので、出したら何をどこに出したかを本人に伝える。
+Classroom は大学のアカウントで入る（Chrome のメインのアカウントとは別）。
 
 ### ノートは台本ではなく、補足の情報
 
